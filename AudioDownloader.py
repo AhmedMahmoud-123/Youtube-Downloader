@@ -143,7 +143,9 @@ class YTDlpGUI:
                 "-x", "--audio-format", "mp3", "--audio-quality", "0",
                 "--convert-thumbnails", "jpg", "--embed-thumbnail",
                 "--embed-metadata", "--parse-metadata", "%(uploader|)s:%(meta_artist)s",
-                "--postprocessor-args", "ffmpeg:-id3v2_version 3", "--newline"
+                
+                "--postprocessor-args", "ffmpeg:-id3v2_version 3 -c:v mjpeg -pix_fmt yuvj420p",
+                "--newline"
             ]
         else:
             cmd = ["yt-dlp", url, "-f", format_id, "-o", out_tmpl, "--newline"]
