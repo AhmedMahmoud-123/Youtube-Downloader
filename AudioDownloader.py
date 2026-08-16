@@ -39,8 +39,8 @@ class YTDlpGUI:
         # Media Type Radio Buttons
         f_type = tk.Frame(self.root)
         f_type.pack(pady=4)
-        tk.Radiobutton(f_type, text="Video (With Audio)", variable=self.media_type_var, value="v", font=("Arial", 9)).pack(side=tk.LEFT, padx=10)
-        tk.Radiobutton(f_type, text="Audio Only", variable=self.media_type_var, value="a", font=("Arial", 9)).pack(side=tk.LEFT, padx=10)
+        tk.Radiobutton(f_type, text="Video ", variable=self.media_type_var, value="v", font=("Arial", 9)).pack(side=tk.LEFT, padx=10)
+        tk.Radiobutton(f_type, text="Audio ", variable=self.media_type_var, value="a", font=("Arial", 9)).pack(side=tk.LEFT, padx=10)
 
         # Fetch Button & Format Selection
         self.fetch_btn = tk.Button(self.root, text="Fetch Formats", command=self.start_fetch, bg="#4CAF50", fg="white", font=("Arial", 9, "bold"))
@@ -146,6 +146,11 @@ class YTDlpGUI:
                 "--embed-thumbnail",
                 "--embed-metadata", 
                 "--parse-metadata", "%(uploader|)s:%(meta_artist)s",
+                
+                "--postprocessor-args", "ThumbnailsConvertor:-vf crop=ih:ih",
+                
+                "--postprocessor-args", "ExtractAudio+ffmpeg_o:-id3v2_version 3",
+                
                 "--newline"
             ]
         else:
